@@ -1,0 +1,920 @@
+{
+ "model_id": "00000000000000000000000000000000",
+ "status": "ok",
+ "created_at": "2026-11-25T14:31:57+00:00",
+ "source_file": {
+  "filename": "Example_Action.sysml",
+  "size_bytes": 1190,
+  "sha256": "fa1aabb00f13fdcdbb6772ce73e9cd58c9847b8ebf3cded8338e0457adb6daf9",
+  "line_count": 51
+ },
+ "parser": {
+  "name": "tree-sitter",
+  "label": "Tree-sitter SysML v2 grammar",
+  "version": "0.1.0",
+  "authoritative": false,
+  "notes": "Fallback parser: the SysIDE parser named in the proposal needs a license key. Syntax is parsed with a real grammar, but names are resolved by this application, not by SysIDE."
+ },
+ "roots": [
+  "FlightControlSystem"
+ ],
+ "scopes": [
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop",
+   "name": "ExecuteFlightLoop",
+   "kind": "action_def",
+   "step_count": 8,
+   "control_flow_count": 8,
+   "object_flow_count": 0
+  }
+ ],
+ "elements": [
+  {
+   "id": "FlightControlSystem",
+   "name": "FlightControlSystem",
+   "kind": "package",
+   "parent_id": null,
+   "children": [
+    "FlightControlSystem::SensorReadAction",
+    "FlightControlSystem::ControlComputeAction",
+    "FlightControlSystem::FaultHandleAction",
+    "FlightControlSystem::ActuatorDriveAction",
+    "FlightControlSystem::ExecuteFlightLoop"
+   ],
+   "ports": [],
+   "depth": 0,
+   "doc": null,
+   "control_type": null,
+   "typed_by": [],
+   "specializes": [],
+   "multiplicity": null,
+   "implicit": false,
+   "unresolved": false,
+   "source": {
+    "start_line": 1,
+    "start_col": 1,
+    "end_line": 51,
+    "end_col": 2,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::SensorReadAction",
+   "name": "SensorReadAction",
+   "kind": "action_def",
+   "parent_id": "FlightControlSystem",
+   "children": [],
+   "ports": [
+    "FlightControlSystem::SensorReadAction.command",
+    "FlightControlSystem::SensorReadAction.redundancyStatus"
+   ],
+   "depth": 1,
+   "doc": null,
+   "control_type": null,
+   "typed_by": [],
+   "specializes": [],
+   "multiplicity": null,
+   "implicit": false,
+   "unresolved": false,
+   "source": {
+    "start_line": 5,
+    "start_col": 5,
+    "end_line": 8,
+    "end_col": 6,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::ControlComputeAction",
+   "name": "ControlComputeAction",
+   "kind": "action_def",
+   "parent_id": "FlightControlSystem",
+   "children": [],
+   "ports": [
+    "FlightControlSystem::ControlComputeAction.status",
+    "FlightControlSystem::ControlComputeAction.command"
+   ],
+   "depth": 1,
+   "doc": null,
+   "control_type": null,
+   "typed_by": [],
+   "specializes": [],
+   "multiplicity": null,
+   "implicit": false,
+   "unresolved": false,
+   "source": {
+    "start_line": 10,
+    "start_col": 5,
+    "end_line": 13,
+    "end_col": 6,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::FaultHandleAction",
+   "name": "FaultHandleAction",
+   "kind": "action_def",
+   "parent_id": "FlightControlSystem",
+   "children": [],
+   "ports": [
+    "FlightControlSystem::FaultHandleAction.mode"
+   ],
+   "depth": 1,
+   "doc": null,
+   "control_type": null,
+   "typed_by": [],
+   "specializes": [],
+   "multiplicity": null,
+   "implicit": false,
+   "unresolved": false,
+   "source": {
+    "start_line": 15,
+    "start_col": 5,
+    "end_line": 17,
+    "end_col": 6,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::ActuatorDriveAction",
+   "name": "ActuatorDriveAction",
+   "kind": "action_def",
+   "parent_id": "FlightControlSystem",
+   "children": [],
+   "ports": [
+    "FlightControlSystem::ActuatorDriveAction.command",
+    "FlightControlSystem::ActuatorDriveAction.position"
+   ],
+   "depth": 1,
+   "doc": null,
+   "control_type": null,
+   "typed_by": [],
+   "specializes": [],
+   "multiplicity": null,
+   "implicit": false,
+   "unresolved": false,
+   "source": {
+    "start_line": 19,
+    "start_col": 5,
+    "end_line": 22,
+    "end_col": 6,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop",
+   "name": "ExecuteFlightLoop",
+   "kind": "action_def",
+   "parent_id": "FlightControlSystem",
+   "children": [
+    "FlightControlSystem::ExecuteFlightLoop::readSensors",
+    "FlightControlSystem::ExecuteFlightLoop::<control#1>",
+    "FlightControlSystem::ExecuteFlightLoop::computeControl",
+    "FlightControlSystem::ExecuteFlightLoop::handleFault",
+    "FlightControlSystem::ExecuteFlightLoop::mergePaths",
+    "FlightControlSystem::ExecuteFlightLoop::driveSurfaces",
+    "FlightControlSystem::ExecuteFlightLoop::start",
+    "FlightControlSystem::ExecuteFlightLoop::done"
+   ],
+   "ports": [],
+   "depth": 1,
+   "doc": null,
+   "control_type": null,
+   "typed_by": [],
+   "specializes": [],
+   "multiplicity": null,
+   "implicit": false,
+   "unresolved": false,
+   "source": {
+    "start_line": 24,
+    "start_col": 5,
+    "end_line": 50,
+    "end_col": 6,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::readSensors",
+   "name": "readSensors",
+   "kind": "action",
+   "parent_id": "FlightControlSystem::ExecuteFlightLoop",
+   "children": [],
+   "ports": [
+    "FlightControlSystem::ExecuteFlightLoop::readSensors.redundancyStatus"
+   ],
+   "depth": 2,
+   "doc": null,
+   "control_type": null,
+   "typed_by": [
+    {
+     "text": "SensorReadAction",
+     "status": "resolved",
+     "target_id": "FlightControlSystem::SensorReadAction",
+     "relation": "typing"
+    }
+   ],
+   "specializes": [],
+   "multiplicity": null,
+   "implicit": false,
+   "unresolved": false,
+   "source": {
+    "start_line": 28,
+    "start_col": 9,
+    "end_line": 30,
+    "end_col": 10,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::<control#1>",
+   "name": null,
+   "kind": "control_node",
+   "parent_id": "FlightControlSystem::ExecuteFlightLoop",
+   "children": [],
+   "ports": [],
+   "depth": 2,
+   "doc": null,
+   "control_type": "decision",
+   "typed_by": [],
+   "specializes": [],
+   "multiplicity": null,
+   "implicit": false,
+   "unresolved": false,
+   "source": {
+    "start_line": 32,
+    "start_col": 9,
+    "end_line": 32,
+    "end_col": 21,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::computeControl",
+   "name": "computeControl",
+   "kind": "action",
+   "parent_id": "FlightControlSystem::ExecuteFlightLoop",
+   "children": [],
+   "ports": [
+    "FlightControlSystem::ExecuteFlightLoop::computeControl.status"
+   ],
+   "depth": 2,
+   "doc": null,
+   "control_type": null,
+   "typed_by": [
+    {
+     "text": "ControlComputeAction",
+     "status": "resolved",
+     "target_id": "FlightControlSystem::ControlComputeAction",
+     "relation": "typing"
+    }
+   ],
+   "specializes": [],
+   "multiplicity": null,
+   "implicit": false,
+   "unresolved": false,
+   "source": {
+    "start_line": 36,
+    "start_col": 9,
+    "end_line": 38,
+    "end_col": 10,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::handleFault",
+   "name": "handleFault",
+   "kind": "action",
+   "parent_id": "FlightControlSystem::ExecuteFlightLoop",
+   "children": [],
+   "ports": [],
+   "depth": 2,
+   "doc": null,
+   "control_type": null,
+   "typed_by": [
+    {
+     "text": "FaultHandleAction",
+     "status": "resolved",
+     "target_id": "FlightControlSystem::FaultHandleAction",
+     "relation": "typing"
+    }
+   ],
+   "specializes": [],
+   "multiplicity": null,
+   "implicit": false,
+   "unresolved": false,
+   "source": {
+    "start_line": 41,
+    "start_col": 9,
+    "end_line": 41,
+    "end_col": 48,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::mergePaths",
+   "name": "mergePaths",
+   "kind": "control_node",
+   "parent_id": "FlightControlSystem::ExecuteFlightLoop",
+   "children": [],
+   "ports": [],
+   "depth": 2,
+   "doc": null,
+   "control_type": "merge",
+   "typed_by": [],
+   "specializes": [],
+   "multiplicity": null,
+   "implicit": false,
+   "unresolved": false,
+   "source": {
+    "start_line": 44,
+    "start_col": 9,
+    "end_line": 44,
+    "end_col": 26,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::driveSurfaces",
+   "name": "driveSurfaces",
+   "kind": "action",
+   "parent_id": "FlightControlSystem::ExecuteFlightLoop",
+   "children": [],
+   "ports": [
+    "FlightControlSystem::ExecuteFlightLoop::driveSurfaces.command"
+   ],
+   "depth": 2,
+   "doc": null,
+   "control_type": null,
+   "typed_by": [
+    {
+     "text": "ActuatorDriveAction",
+     "status": "resolved",
+     "target_id": "FlightControlSystem::ActuatorDriveAction",
+     "relation": "typing"
+    }
+   ],
+   "specializes": [],
+   "multiplicity": null,
+   "implicit": false,
+   "unresolved": false,
+   "source": {
+    "start_line": 46,
+    "start_col": 9,
+    "end_line": 48,
+    "end_col": 10,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::start",
+   "name": "start",
+   "kind": "start",
+   "parent_id": "FlightControlSystem::ExecuteFlightLoop",
+   "children": [],
+   "ports": [],
+   "depth": 2,
+   "doc": "Implicit feature of the standard-library Actions::Action (not written in the source file).",
+   "control_type": null,
+   "typed_by": [],
+   "specializes": [],
+   "multiplicity": null,
+   "implicit": true,
+   "unresolved": false,
+   "source": null
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::done",
+   "name": "done",
+   "kind": "done",
+   "parent_id": "FlightControlSystem::ExecuteFlightLoop",
+   "children": [],
+   "ports": [],
+   "depth": 2,
+   "doc": "Implicit feature of the standard-library Actions::Action (not written in the source file).",
+   "control_type": null,
+   "typed_by": [],
+   "specializes": [],
+   "multiplicity": null,
+   "implicit": true,
+   "unresolved": false,
+   "source": null
+  }
+ ],
+ "ports": [
+  {
+   "id": "FlightControlSystem::SensorReadAction.command",
+   "owner_id": "FlightControlSystem::SensorReadAction",
+   "name": "command",
+   "direction": "in",
+   "item_type": {
+    "text": "Real",
+    "status": "standard_library",
+    "target_id": null,
+    "relation": "typing"
+   },
+   "multiplicity": null,
+   "declared_as": null,
+   "flows_in": [],
+   "flows_out": [],
+   "source": {
+    "start_line": 6,
+    "start_col": 9,
+    "end_line": 6,
+    "end_col": 27,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::SensorReadAction.redundancyStatus",
+   "owner_id": "FlightControlSystem::SensorReadAction",
+   "name": "redundancyStatus",
+   "direction": "out",
+   "item_type": {
+    "text": "Integer",
+    "status": "standard_library",
+    "target_id": null,
+    "relation": "typing"
+   },
+   "multiplicity": null,
+   "declared_as": null,
+   "flows_in": [],
+   "flows_out": [],
+   "source": {
+    "start_line": 7,
+    "start_col": 9,
+    "end_line": 7,
+    "end_col": 40,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::ControlComputeAction.status",
+   "owner_id": "FlightControlSystem::ControlComputeAction",
+   "name": "status",
+   "direction": "in",
+   "item_type": {
+    "text": "Integer",
+    "status": "standard_library",
+    "target_id": null,
+    "relation": "typing"
+   },
+   "multiplicity": null,
+   "declared_as": null,
+   "flows_in": [],
+   "flows_out": [],
+   "source": {
+    "start_line": 11,
+    "start_col": 9,
+    "end_line": 11,
+    "end_col": 29,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::ControlComputeAction.command",
+   "owner_id": "FlightControlSystem::ControlComputeAction",
+   "name": "command",
+   "direction": "out",
+   "item_type": {
+    "text": "Real",
+    "status": "standard_library",
+    "target_id": null,
+    "relation": "typing"
+   },
+   "multiplicity": null,
+   "declared_as": null,
+   "flows_in": [],
+   "flows_out": [],
+   "source": {
+    "start_line": 12,
+    "start_col": 9,
+    "end_line": 12,
+    "end_col": 28,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::FaultHandleAction.mode",
+   "owner_id": "FlightControlSystem::FaultHandleAction",
+   "name": "mode",
+   "direction": "out",
+   "item_type": {
+    "text": "String",
+    "status": "standard_library",
+    "target_id": null,
+    "relation": "typing"
+   },
+   "multiplicity": null,
+   "declared_as": null,
+   "flows_in": [],
+   "flows_out": [],
+   "source": {
+    "start_line": 16,
+    "start_col": 9,
+    "end_line": 16,
+    "end_col": 27,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::ActuatorDriveAction.command",
+   "owner_id": "FlightControlSystem::ActuatorDriveAction",
+   "name": "command",
+   "direction": "in",
+   "item_type": {
+    "text": "Real",
+    "status": "standard_library",
+    "target_id": null,
+    "relation": "typing"
+   },
+   "multiplicity": null,
+   "declared_as": null,
+   "flows_in": [],
+   "flows_out": [],
+   "source": {
+    "start_line": 20,
+    "start_col": 9,
+    "end_line": 20,
+    "end_col": 27,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::ActuatorDriveAction.position",
+   "owner_id": "FlightControlSystem::ActuatorDriveAction",
+   "name": "position",
+   "direction": "out",
+   "item_type": {
+    "text": "Real",
+    "status": "standard_library",
+    "target_id": null,
+    "relation": "typing"
+   },
+   "multiplicity": null,
+   "declared_as": null,
+   "flows_in": [],
+   "flows_out": [],
+   "source": {
+    "start_line": 21,
+    "start_col": 9,
+    "end_line": 21,
+    "end_col": 29,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::readSensors.redundancyStatus",
+   "owner_id": "FlightControlSystem::ExecuteFlightLoop::readSensors",
+   "name": "redundancyStatus",
+   "direction": "out",
+   "item_type": {
+    "text": "Integer",
+    "status": "standard_library",
+    "target_id": null,
+    "relation": "typing"
+   },
+   "multiplicity": null,
+   "declared_as": null,
+   "flows_in": [],
+   "flows_out": [],
+   "source": {
+    "start_line": 29,
+    "start_col": 13,
+    "end_line": 29,
+    "end_col": 44,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::computeControl.status",
+   "owner_id": "FlightControlSystem::ExecuteFlightLoop::computeControl",
+   "name": "status",
+   "direction": "in",
+   "item_type": null,
+   "multiplicity": null,
+   "declared_as": null,
+   "flows_in": [],
+   "flows_out": [],
+   "source": {
+    "start_line": 37,
+    "start_col": 13,
+    "end_line": 37,
+    "end_col": 54,
+    "snippet": null
+   }
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::driveSurfaces.command",
+   "owner_id": "FlightControlSystem::ExecuteFlightLoop::driveSurfaces",
+   "name": "command",
+   "direction": "in",
+   "item_type": null,
+   "multiplicity": null,
+   "declared_as": null,
+   "flows_in": [],
+   "flows_out": [],
+   "source": {
+    "start_line": 47,
+    "start_col": 13,
+    "end_line": 47,
+    "end_col": 49,
+    "snippet": null
+   }
+  }
+ ],
+ "flows": [
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::succession#1",
+   "kind": "control",
+   "name": null,
+   "scope_id": "FlightControlSystem::ExecuteFlightLoop",
+   "source_id": "FlightControlSystem::ExecuteFlightLoop::start",
+   "target_id": "FlightControlSystem::ExecuteFlightLoop::readSensors",
+   "source_port_id": null,
+   "target_port_id": null,
+   "item_type": null,
+   "guard": null,
+   "form": "then-shorthand",
+   "resolved": true,
+   "problems": [],
+   "source": {
+    "start_line": 28,
+    "start_col": 9,
+    "end_line": 30,
+    "end_col": 10,
+    "snippet": "then action readSensors : SensorReadAction { out redundancyStatus : Integer; }"
+   }
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::succession#2",
+   "kind": "control",
+   "name": null,
+   "scope_id": "FlightControlSystem::ExecuteFlightLoop",
+   "source_id": "FlightControlSystem::ExecuteFlightLoop::readSensors",
+   "target_id": "FlightControlSystem::ExecuteFlightLoop::<control#1>",
+   "source_port_id": null,
+   "target_port_id": null,
+   "item_type": null,
+   "guard": null,
+   "form": "then-shorthand",
+   "resolved": true,
+   "problems": [],
+   "source": {
+    "start_line": 32,
+    "start_col": 9,
+    "end_line": 32,
+    "end_col": 21,
+    "snippet": "then decide;"
+   }
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::succession#3",
+   "kind": "control",
+   "name": null,
+   "scope_id": "FlightControlSystem::ExecuteFlightLoop",
+   "source_id": "FlightControlSystem::ExecuteFlightLoop::<control#1>",
+   "target_id": "FlightControlSystem::ExecuteFlightLoop::computeControl",
+   "source_port_id": null,
+   "target_port_id": null,
+   "item_type": null,
+   "guard": "readSensors.redundancyStatus >= 1",
+   "form": "if-then",
+   "resolved": true,
+   "problems": [],
+   "source": {
+    "start_line": 33,
+    "start_col": 9,
+    "end_line": 33,
+    "end_col": 66,
+    "snippet": "if readSensors.redundancyStatus >= 1 then computeControl;"
+   }
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::succession#4",
+   "kind": "control",
+   "name": null,
+   "scope_id": "FlightControlSystem::ExecuteFlightLoop",
+   "source_id": "FlightControlSystem::ExecuteFlightLoop::<control#1>",
+   "target_id": "FlightControlSystem::ExecuteFlightLoop::handleFault",
+   "source_port_id": null,
+   "target_port_id": null,
+   "item_type": null,
+   "guard": "readSensors.redundancyStatus < 1",
+   "form": "if-then",
+   "resolved": true,
+   "problems": [],
+   "source": {
+    "start_line": 34,
+    "start_col": 9,
+    "end_line": 34,
+    "end_col": 62,
+    "snippet": "if readSensors.redundancyStatus < 1 then handleFault;"
+   }
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::succession#5",
+   "kind": "control",
+   "name": null,
+   "scope_id": "FlightControlSystem::ExecuteFlightLoop",
+   "source_id": "FlightControlSystem::ExecuteFlightLoop::computeControl",
+   "target_id": "FlightControlSystem::ExecuteFlightLoop::mergePaths",
+   "source_port_id": null,
+   "target_port_id": null,
+   "item_type": null,
+   "guard": null,
+   "form": "then-shorthand",
+   "resolved": true,
+   "problems": [],
+   "source": {
+    "start_line": 39,
+    "start_col": 9,
+    "end_line": 39,
+    "end_col": 25,
+    "snippet": "then mergePaths;"
+   }
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::succession#6",
+   "kind": "control",
+   "name": null,
+   "scope_id": "FlightControlSystem::ExecuteFlightLoop",
+   "source_id": "FlightControlSystem::ExecuteFlightLoop::handleFault",
+   "target_id": "FlightControlSystem::ExecuteFlightLoop::mergePaths",
+   "source_port_id": null,
+   "target_port_id": null,
+   "item_type": null,
+   "guard": null,
+   "form": "then-shorthand",
+   "resolved": true,
+   "problems": [],
+   "source": {
+    "start_line": 42,
+    "start_col": 9,
+    "end_line": 42,
+    "end_col": 25,
+    "snippet": "then mergePaths;"
+   }
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::succession#7",
+   "kind": "control",
+   "name": null,
+   "scope_id": "FlightControlSystem::ExecuteFlightLoop",
+   "source_id": "FlightControlSystem::ExecuteFlightLoop::mergePaths",
+   "target_id": "FlightControlSystem::ExecuteFlightLoop::driveSurfaces",
+   "source_port_id": null,
+   "target_port_id": null,
+   "item_type": null,
+   "guard": null,
+   "form": "then-shorthand",
+   "resolved": true,
+   "problems": [],
+   "source": {
+    "start_line": 46,
+    "start_col": 9,
+    "end_line": 48,
+    "end_col": 10,
+    "snippet": "then action driveSurfaces : ActuatorDriveAction { in command = computeControl.command; }"
+   }
+  },
+  {
+   "id": "FlightControlSystem::ExecuteFlightLoop::succession#8",
+   "kind": "control",
+   "name": null,
+   "scope_id": "FlightControlSystem::ExecuteFlightLoop",
+   "source_id": "FlightControlSystem::ExecuteFlightLoop::driveSurfaces",
+   "target_id": "FlightControlSystem::ExecuteFlightLoop::done",
+   "source_port_id": null,
+   "target_port_id": null,
+   "item_type": null,
+   "guard": null,
+   "form": "then-shorthand",
+   "resolved": true,
+   "problems": [],
+   "source": {
+    "start_line": 49,
+    "start_col": 9,
+    "end_line": 49,
+    "end_col": 19,
+    "snippet": "then done;"
+   }
+  }
+ ],
+ "relationships": [
+  {
+   "id": "imp1",
+   "kind": "import",
+   "source_id": "FlightControlSystem",
+   "target_id": null,
+   "source_text": null,
+   "target_text": "ScalarValues::*",
+   "status": "standard_library",
+   "source": {
+    "start_line": 2,
+    "start_col": 5,
+    "end_line": 2,
+    "end_col": 36,
+    "snippet": null
+   }
+  },
+  {
+   "id": "imp2",
+   "kind": "import",
+   "source_id": "FlightControlSystem",
+   "target_id": null,
+   "source_text": null,
+   "target_text": "Time::*",
+   "status": "standard_library",
+   "source": {
+    "start_line": 3,
+    "start_col": 5,
+    "end_line": 3,
+    "end_col": 28,
+    "snippet": null
+   }
+  },
+  {
+   "id": "typ3",
+   "kind": "typing",
+   "source_id": "FlightControlSystem::ExecuteFlightLoop::readSensors",
+   "target_id": "FlightControlSystem::SensorReadAction",
+   "source_text": null,
+   "target_text": "SensorReadAction",
+   "status": "resolved",
+   "source": {
+    "start_line": 28,
+    "start_col": 35,
+    "end_line": 28,
+    "end_col": 51,
+    "snippet": null
+   }
+  },
+  {
+   "id": "typ4",
+   "kind": "typing",
+   "source_id": "FlightControlSystem::ExecuteFlightLoop::computeControl",
+   "target_id": "FlightControlSystem::ControlComputeAction",
+   "source_text": null,
+   "target_text": "ControlComputeAction",
+   "status": "resolved",
+   "source": {
+    "start_line": 36,
+    "start_col": 33,
+    "end_line": 36,
+    "end_col": 53,
+    "snippet": null
+   }
+  },
+  {
+   "id": "typ5",
+   "kind": "typing",
+   "source_id": "FlightControlSystem::ExecuteFlightLoop::handleFault",
+   "target_id": "FlightControlSystem::FaultHandleAction",
+   "source_text": null,
+   "target_text": "FaultHandleAction",
+   "status": "resolved",
+   "source": {
+    "start_line": 41,
+    "start_col": 30,
+    "end_line": 41,
+    "end_col": 47,
+    "snippet": null
+   }
+  },
+  {
+   "id": "typ6",
+   "kind": "typing",
+   "source_id": "FlightControlSystem::ExecuteFlightLoop::driveSurfaces",
+   "target_id": "FlightControlSystem::ActuatorDriveAction",
+   "source_text": null,
+   "target_text": "ActuatorDriveAction",
+   "status": "resolved",
+   "source": {
+    "start_line": 46,
+    "start_col": 37,
+    "end_line": 46,
+    "end_col": 56,
+    "snippet": null
+   }
+  }
+ ],
+ "unresolved": [],
+ "diagnostics": [],
+ "stats": {
+  "elements": 14,
+  "actions": 9,
+  "control_nodes": 4,
+  "ports": 10,
+  "input_ports": 5,
+  "output_ports": 5,
+  "control_flows": 8,
+  "object_flows": 0,
+  "other_relationships": 6,
+  "unresolved": 0,
+  "diagnostics": {
+   "error": 0,
+   "warning": 0,
+   "info": 0
+  }
+ }
+}

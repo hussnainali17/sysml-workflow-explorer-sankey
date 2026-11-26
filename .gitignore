@@ -1,0 +1,72 @@
+# ============================================================
+# SysML Workflow Explorer — .gitignore
+# ============================================================
+
+# ---------------------------
+# Python / Backend
+# ---------------------------
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/**/*.pyo
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Uploaded model data (runtime-generated, not source code)
+backend/data/
+backend/data/models/
+backend/data/sources/
+backend/data/layouts/
+backend/data/layouts_by_name/
+
+# ---------------------------
+# Node / Frontend
+# ---------------------------
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/node_modules/.vite/
+
+# ---------------------------
+# Environment & Secrets
+# ---------------------------
+.env
+.env.local
+.env.*.local
+# Keep the example template
+!.env.example
+
+# ---------------------------
+# Logs
+# ---------------------------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ---------------------------
+# OS / Editor noise
+# ---------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ---------------------------
+# Test / Coverage artefacts
+# ---------------------------
+.coverage
+htmlcov/
+coverage.xml
+*.lcov
+playwright-report/
+test-results/

@@ -1,0 +1,3 @@
+# Optional: SysIDE (needs a Sensmetry license key; see docs/SYSIDE_INTEGRATION.md)
+syside>=0.11
+syside-license>=0.4

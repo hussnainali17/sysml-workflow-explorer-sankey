@@ -1,0 +1,32 @@
+@import '@xyflow/react/dist/style.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body { @apply bg-canvas text-ink font-sans antialiased; font-size: 14px; }
+button { @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent; }
+input, select { @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent; }
+
+.btn { @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-white px-3 py-1.5 text-[13px] font-medium text-ink hover:bg-canvas disabled:opacity-50 disabled:cursor-not-allowed; }
+.btn-primary { @apply border-accent bg-accent text-white hover:bg-accent-dark; }
+.btn-sm { @apply px-2 py-1 text-xs; }
+.card { @apply rounded-lg border border-line bg-white; }
+.th { @apply sticky top-0 z-10 bg-[#f7f9fb] px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wide text-ink-mute border-b border-line; }
+.td { @apply px-3 py-2 border-b border-line align-top; }
+
+/* React Flow tweaks */
+.react-flow__attribution { display: none; }
+.react-flow__handle { width: 9px; height: 9px; border: 1.5px solid #fff; }
+.react-flow__edge.dim .react-flow__edge-path { opacity: .12 !important; }
+.react-flow__node.selected > div { box-shadow: 0 0 0 2px #0b5cad; }
+.react-flow__edge.selected .react-flow__edge-path { opacity: 1 !important; filter: drop-shadow(0 0 2px rgba(11,92,173,.5)); }
+
+/* Inactive workspace pane (Data view <-> Diagram).
+   `visibility: hidden` on the wrapper alone is NOT enough: React Flow sets `visibility: visible` inline on
+   nodes, edges and handles, which overrides the inherited value and made the diagram show through the Data view.
+   Forcing it on every descendant (and removing the pane from hit-testing) keeps the pane mounted (so layout,
+   zoom and unsaved moves survive a tab switch) without ever painting it. */
+.pane-hidden,
+.pane-hidden * { visibility: hidden !important; pointer-events: none !important; }
+.pane-hidden { z-index: 0; }
